@@ -9,14 +9,13 @@ public class GameSession
             throw new ArgumentOutOfRangeException(nameof(maxAttempts));
         }
 
-        // нет валидации answer
         Answer = answer;
         MaxAttempts = maxAttempts;
         Status = GameStatus.InProgress;
     }
     public string Answer { get; }
     public int MaxAttempts { get; }
-    public int AttemptsUsed  { get; private set; }
+    public int AttemptsUsed { get; private set; }
     private readonly List<string> _attemptsHistory = [];
     public IReadOnlyList<string> AttemptsHistory => _attemptsHistory;
 
@@ -33,7 +32,7 @@ public class GameSession
         }
     }
     public GameStatus Status { get; private set; }
-    
+
     public void SetWinStatus()
     {
         if (Status == GameStatus.InProgress)
@@ -50,7 +49,7 @@ public class GameSession
     {
         if (Status == GameStatus.InProgress)
         {
-            Status = GameStatus.Lose;   
+            Status = GameStatus.Lose;
         }
         else
         {

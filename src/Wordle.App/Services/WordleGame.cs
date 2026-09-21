@@ -1,17 +1,25 @@
-using Wordle.App.Data;
 using Wordle.App.Domain;
 
 namespace Wordle.App.Services;
 
 public static class WordleGame
 {
-    public static GameSession StartGame(int seed, int maxAttempts = 6)
+    public static GameSession StartGame(IReadOnlyList<string> dictionary, int maxAttempts, int seed)
     {
-        var words = WordleDictionary.Words;
+        if (dictionary.Count < 50)
+        {
+            throw new ArgumentException("Dictionary does not meet the minimum size of 50 words", nameof(dictionary));
+        }
+
+        if (dictionary.Any(word => word.Length != 5))
+        {
+            throw new ArgumentException("All words in dictionary must be exactly 5 symbols", nameof(dictionary));
+        }
+
         var random = new Random(seed);
-        var index = random.Next(words.Count);
-        var answer = words[index];
-        
+        var index = random.Next(dictionary.Count);
+        var answer = dictionary[index];
+
         return new GameSession(answer, maxAttempts);
     }
 }
