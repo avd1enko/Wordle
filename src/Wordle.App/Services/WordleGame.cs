@@ -29,11 +29,12 @@ public static class WordleGame
         {
             throw new InvalidOperationException("Game must be in progress");
         }
-        
+
         guess = guess.ToLower();
         var answer = session.Answer.ToLower();
-        
-        if (!guess.All(char.IsLetter) || guess.Length != 5){
+
+        if (!guess.All(char.IsLetter) || guess.Length != 5)
+        {
             throw new ArgumentException("Guess must contain exactly 5 letters");
         }
 
@@ -48,7 +49,7 @@ public static class WordleGame
         {
             session.SetWinStatus();
         }
-        
+
         else if (session.AttemptsUsed >= session.MaxAttempts)
         {
             session.SetLoseStatus();

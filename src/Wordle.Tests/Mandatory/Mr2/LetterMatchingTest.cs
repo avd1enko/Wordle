@@ -49,9 +49,9 @@ public class LetterMatchingTest
             LetterStatus.Correct,
             LetterStatus.Wrong,
         ]);
-        
+
         Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
-        
+
     }
 
     [Fact(
@@ -66,7 +66,7 @@ public class LetterMatchingTest
             LetterStatus.Wrong,
             LetterStatus.Wrong,
         ]);
-        
+
         Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
 
     }

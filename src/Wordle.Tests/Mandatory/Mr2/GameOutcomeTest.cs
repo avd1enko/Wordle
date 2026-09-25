@@ -15,7 +15,7 @@ public class GameOutcomeTest
         WordleGame.ApplyGuess(session, "арбуз");
         Assert.Equal(GameStatus.Win, session.Status);
     }
-    
+
     [Fact(
         DisplayName = "После 6 неудачных попыток сессия переходит в статус LOSE")]
     public void SixFailedAttemptsLoseTheGame()
@@ -46,6 +46,6 @@ public class GameOutcomeTest
     {
         var session = new GameSession("арбуз", 6, WordleDictionary.Words);
         WordleGame.ApplyGuess(session, "арбуз");
-        Assert.Throws<InvalidOperationException>(()=> WordleGame.ApplyGuess(session, "книга"));
+        Assert.Throws<InvalidOperationException>(() => WordleGame.ApplyGuess(session, "книга"));
     }
 }

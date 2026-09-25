@@ -21,7 +21,7 @@ public class GameSession
     public IReadOnlyList<string> Dictionary { get; }
     private readonly List<string> _attemptsHistory = [];
     public IReadOnlyList<string> AttemptsHistory => _attemptsHistory;
-    
+
 
     public void ReceiveAttempt(string word)
     {

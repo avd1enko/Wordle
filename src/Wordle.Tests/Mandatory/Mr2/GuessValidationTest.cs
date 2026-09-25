@@ -15,7 +15,7 @@ public class GuessValidationTest
     public void WordOfWrongLengthIsRejected(string guess)
     {
         var session = new GameSession("арбуз", 6, WordleDictionary.Words);
-        Assert.Throws<ArgumentException>(()=> WordleGame.ApplyGuess(session, guess));
+        Assert.Throws<ArgumentException>(() => WordleGame.ApplyGuess(session, guess));
     }
 
     [Theory(
@@ -26,7 +26,7 @@ public class GuessValidationTest
     public void NonLetterInputIsRejected(string guess)
     {
         var session = new GameSession("арбуз", 6, WordleDictionary.Words);
-        Assert.Throws<ArgumentException>(()=> WordleGame.ApplyGuess(session, guess));
+        Assert.Throws<ArgumentException>(() => WordleGame.ApplyGuess(session, guess));
     }
 
     [Fact(
@@ -35,8 +35,8 @@ public class GuessValidationTest
     {
         var dictionary = WordleDictionary.Words;
         var session = new GameSession("арбуз", 6, dictionary);
-        Assert.Throws<ArgumentException>(()=> WordleGame.ApplyGuess(session, "кокос"));
-        
+        Assert.Throws<ArgumentException>(() => WordleGame.ApplyGuess(session, "кокос"));
+
     }
 
     [Fact(
