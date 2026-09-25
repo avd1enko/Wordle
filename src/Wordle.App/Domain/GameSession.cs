@@ -17,6 +17,7 @@ public class GameSession
     public string Answer { get; }
     public int MaxAttempts { get; }
     public int AttemptsUsed { get; private set; }
+    public string? RevealedAnswer { get; private set; }
     public IReadOnlyList<string> Dictionary { get; }
     private readonly List<string> _attemptsHistory = [];
     public IReadOnlyList<string> AttemptsHistory => _attemptsHistory;
@@ -53,6 +54,7 @@ public class GameSession
         if (Status == GameStatus.InProgress)
         {
             Status = GameStatus.Lose;
+            RevealedAnswer = Answer;
         }
         else
         {
