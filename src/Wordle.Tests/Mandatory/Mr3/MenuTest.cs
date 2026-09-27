@@ -10,7 +10,7 @@ public class MenuTest
         DisplayName = "Некорректный пункт меню не роняет программу")]
     public void InvalidMenuChoiceDoesNotCrash()
     {
-        var input = new StringReader("10\n2\n"); 
+        var input = new StringReader("10\n2\n");
         var output = new StringWriter();
         var userStats = new UserStats();
         var replayHistory = new ReplayHistory();
