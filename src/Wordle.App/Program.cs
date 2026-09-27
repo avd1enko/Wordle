@@ -1,6 +1,9 @@
 ﻿using Wordle.App.UI;
+using Wordle.App.Domain;
 
-var runner = new GameRunner(Console.In, Console.Out);
+var userStats = new UserStats();
+var replayHistory = new ReplayHistory();
+var runner = new GameRunner(Console.In, Console.Out, userStats, replayHistory);
 
 int? seed = null;
 if (args.Length == 2 && args[0] == "--seed")
