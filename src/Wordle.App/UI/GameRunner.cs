@@ -10,7 +10,7 @@ public class GameRunner
     private readonly TextWriter _output;
     private readonly UserStats _userStats;
     private readonly ReplayHistory _replayHistory;
-    
+
     public GameRunner(TextReader input, TextWriter output, UserStats userStats, ReplayHistory replayHistory)
     {
         _input = input;
@@ -64,7 +64,7 @@ public class GameRunner
         var session = WordleGame.StartGame(dictionary, 6, gameSeed);
         var hintService = new HintService();
         while (session.Status == GameStatus.InProgress)
-        { 
+        {
             if (!hintService.IsUsed)
             {
                 _output.WriteLine("Вводите вашу догадку или hint, чтобы получить подсказку!");
@@ -109,15 +109,15 @@ public class GameRunner
                 _output.WriteLine($"{guessStatuses}   {coloredWord}");
 
                 if (session.Status == GameStatus.Win)
-                { 
+                {
                     _output.WriteLine(OutputColorizer.GreenColor($"Победа! Слово угадано за {session.AttemptsUsed} попытки"));
                     _userStats.AddWins(session.AttemptsUsed);
                     SaveReplay(gameSeed, session.Answer, difficulty, category, session.AttemptsHistory);
                     break;
                 }
-                    
+
                 if (session.Status == GameStatus.Lose)
-                { 
+                {
                     _output.WriteLine(OutputColorizer.RedColor($"Неудача. Загаданное слово: {session.Answer}"));
                     _userStats.AddLoss(session.AttemptsUsed);
                     SaveReplay(gameSeed, session.Answer, difficulty, category, session.AttemptsHistory);
@@ -141,20 +141,20 @@ public class GameRunner
     {
         while (true)
         {
-            _output.WriteLine("Выберите уровень сложности:\n" + OutputColorizer.GreenColor("1. Легкий\n") + OutputColorizer.YellowColor("2. Средний\n") 
+            _output.WriteLine("Выберите уровень сложности:\n" + OutputColorizer.GreenColor("1. Легкий\n") + OutputColorizer.YellowColor("2. Средний\n")
             + OutputColorizer.RedColor("3. Сложный"));
             var difficultySelection = _input.ReadLine();
             switch (difficultySelection)
             {
                 case "1":
                     return DifficultyLevel.Easy;
-                
+
                 case "2":
                     return DifficultyLevel.Normal;
-                
+
                 case "3":
                     return DifficultyLevel.Hard;
-                
+
                 default:
                     _output.WriteLine(OutputColorizer.RedColor("Некорректный ввод. Выберите 1, 2 или 3"));
                     break;
@@ -172,7 +172,7 @@ public class GameRunner
             {
                 case "1":
                     return WordCategory.Animals;
-                
+
                 case "2":
                     return WordCategory.Food;
 
@@ -186,7 +186,7 @@ public class GameRunner
     private void SaveReplay(int seed, string answer, DifficultyLevel difficulty, WordCategory category, IReadOnlyList<string> attempts)
     {
         var replay = new GameReplay(seed, answer, difficulty, category, attempts);
-        
+
         _replayHistory.AddReplay(replay);
     }
 
@@ -203,9 +203,9 @@ public class GameRunner
             var replay = _replayHistory.Replays[i];
             _output.WriteLine($"{i + 1}. {replay.Level}, {replay.Category}, попыток: {replay.Attempts.Count}");
         }
-        
+
         _output.WriteLine("Выберите номер игры для replay:");
-        
+
         var input = _input.ReadLine();
 
         if (!int.TryParse(input, out int gameNumber))
@@ -221,9 +221,9 @@ public class GameRunner
         }
 
         var selectedReplay = _replayHistory.Replays[gameNumber - 1];
-        
+
         _output.WriteLine($"Загаданное слово: {selectedReplay.Answer}");
-        
+
         _output.WriteLine("Попытки:");
 
         foreach (var attempt in selectedReplay.Attempts)

@@ -14,11 +14,11 @@ public class HintService
         }
         var attempts = session.AttemptsHistory;
         var knownPositions = new HashSet<int>();
-        
+
         foreach (var attempt in attempts)
         {
             var result = CheckGuess.Check(attempt, session.Answer);
-            
+
             for (int i = 0; i < session.Answer.Length; i++)
             {
                 if (result.LetterStatuses[i] == LetterStatus.Correct)
@@ -40,7 +40,7 @@ public class HintService
         {
             throw new InvalidOperationException("Вам не нужна подсказка, вы уже знаете все буквы!");
         }
-        
+
         int position = availablePositions[0];
         IsUsed = true;
         return (session.Answer[position], position);

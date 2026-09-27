@@ -3,7 +3,7 @@ namespace Wordle.App.Domain;
 public class GameReplay
 {
     public int Seed { get; }
-    public string Answer { get;  }
+    public string Answer { get; }
     public DifficultyLevel Level { get; }
     public WordCategory Category { get; }
     public IReadOnlyList<string> Attempts { get; }

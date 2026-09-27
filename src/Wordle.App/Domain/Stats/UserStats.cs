@@ -13,7 +13,7 @@ public class UserStats
         Wins++;
         TotalAttempts += attempts;
     }
-    
+
     public void AddLoss(int attempts)
     {
         GamesPlayed++;
