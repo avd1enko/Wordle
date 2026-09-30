@@ -44,7 +44,7 @@ public static class WordleGame
         }
 
         session.ReceiveAttempt(guess);
-        
+
         var result = CheckGuess.Check(guess, answer);
         return result;
     }
