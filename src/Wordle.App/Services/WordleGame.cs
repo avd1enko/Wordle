@@ -44,18 +44,7 @@ public static class WordleGame
         }
 
         session.ReceiveAttempt(guess);
-
-        if (String.Equals(guess, answer))
-        {
-            session.SetWinStatus();
-        }
-
-        else if (session.AttemptsUsed >= session.MaxAttempts)
-        {
-            session.SetLoseStatus();
-        }
-
-
+        
         var result = CheckGuess.Check(guess, answer);
         return result;
     }
