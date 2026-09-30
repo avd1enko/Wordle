@@ -9,6 +9,11 @@ public class GameSession
             throw new ArgumentOutOfRangeException(nameof(maxAttempts));
         }
 
+        if (answer == null || answer.Length != 5)
+        {
+            throw new ArgumentException("Answer must contain exactly 5 letters", nameof(answer));
+        }
+
         Answer = answer;
         MaxAttempts = maxAttempts;
         Status = GameStatus.InProgress;
@@ -18,6 +23,7 @@ public class GameSession
     public int AttemptsUsed { get; private set; }
     private readonly List<string> _attemptsHistory = [];
     public IReadOnlyList<string> AttemptsHistory => _attemptsHistory;
+    public GameStatus Status { get; private set; }
 
     public void ReceiveAttempt(string word)
     {
@@ -25,31 +31,14 @@ public class GameSession
         {
             AttemptsUsed++;
             _attemptsHistory.Add(word);
-        }
-        else
-        {
-            throw new InvalidOperationException("Game has already been finished");
-        }
-    }
-    public GameStatus Status { get; private set; }
-
-    public void SetWinStatus()
-    {
-        if (Status == GameStatus.InProgress)
-        {
-            Status = GameStatus.Win;
-        }
-        else
-        {
-            throw new InvalidOperationException("Game has already been finished");
-        }
-    }
-
-    public void SetLoseStatus()
-    {
-        if (Status == GameStatus.InProgress)
-        {
-            Status = GameStatus.Lose;
+            if (word == Answer)
+            {
+                Status = GameStatus.Win;
+            }
+            else if (word != Answer && AttemptsUsed >= MaxAttempts)
+            {
+                Status = GameStatus.Lose;
+            }
         }
         else
         {
