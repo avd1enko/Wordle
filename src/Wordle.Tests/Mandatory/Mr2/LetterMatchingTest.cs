@@ -1,37 +1,73 @@
+using Wordle.App.Domain;
+using Wordle.App.Services;
+
 namespace Wordle.Tests.Mandatory.Mr2;
 
 /// <summary>Обязательные тесты: раскраска букв.</summary>
 public class LetterMatchingTest
 {
     [Fact(
-        DisplayName = "Базовый случай: загадано \"озеро\", ввод \"арбуз\" -> ❌🟡❌❌🟡",
-        Skip = "MR2: реализуй тест и удали эту строку")]
+        DisplayName = "Базовый случай: загадано \"озеро\", ввод \"арбуз\" -> ❌🟡❌❌🟡")]
     public void BasicCase()
     {
-        Assert.Fail("Тест не реализован");
+        var result = CheckGuess.Check("арбуз", "озеро");
+        GuessResult expectedResult = new GuessResult([
+            LetterStatus.Wrong,
+            LetterStatus.Exists,
+            LetterStatus.Wrong,
+            LetterStatus.Wrong,
+            LetterStatus.Exists,
+        ]);
+        Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
     }
 
     [Fact(
-        DisplayName = "Полное совпадение: загадано \"озеро\", ввод \"озеро\" -> ✅✅✅✅✅",
-        Skip = "MR2: реализуй тест и удали эту строку")]
+        DisplayName = "Полное совпадение: загадано \"озеро\", ввод \"озеро\" -> ✅✅✅✅✅")]
     public void ExactMatch()
     {
-        Assert.Fail("Тест не реализован");
+        var result = CheckGuess.Check("озеро", "озеро");
+        GuessResult expectedResult = new GuessResult([
+            LetterStatus.Correct,
+            LetterStatus.Correct,
+            LetterStatus.Correct,
+            LetterStatus.Correct,
+            LetterStatus.Correct,
+        ]);
+
+        Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
     }
 
     [Fact(
-        DisplayName = "Повторяющиеся буквы: загадано \"сорок\", ввод \"оооом\" -> 🟡❌❌✅❌",
-        Skip = "MR2: реализуй тест и удали эту строку")]
+        DisplayName = "Повторяющиеся буквы: загадано \"сорок\", ввод \"оооом\" -> ❌✅❌✅❌")]
     public void RepeatedLettersAreNotDoubleCounted()
     {
-        Assert.Fail("Тест не реализован");
+        var result = CheckGuess.Check("оооом", "сорок");
+        GuessResult expectedResult = new GuessResult([
+            LetterStatus.Wrong,
+            LetterStatus.Correct,
+            LetterStatus.Wrong,
+            LetterStatus.Correct,
+            LetterStatus.Wrong,
+        ]);
+
+        Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
+
     }
 
     [Fact(
-        DisplayName = "Ни одна буква не подошла: все позиции ❌",
-        Skip = "MR2: реализуй тест и удали эту строку")]
+        DisplayName = "Ни одна буква не подошла: все позиции ❌")]
     public void NoMatchingLetters()
     {
-        Assert.Fail("Тест не реализован");
+        var result = CheckGuess.Check("ааааа", "ххххх");
+        GuessResult expectedResult = new GuessResult([
+            LetterStatus.Wrong,
+            LetterStatus.Wrong,
+            LetterStatus.Wrong,
+            LetterStatus.Wrong,
+            LetterStatus.Wrong,
+        ]);
+
+        Assert.Equal(expectedResult.LetterStatuses, result.LetterStatuses);
+
     }
 }

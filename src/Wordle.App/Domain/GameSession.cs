@@ -2,7 +2,7 @@ namespace Wordle.App.Domain;
 
 public class GameSession
 {
-    public GameSession(string answer, int maxAttempts = 6)
+    public GameSession(string answer, int maxAttempts, IReadOnlyList<string> dictionary)
     {
         if (maxAttempts <= 0)
         {
@@ -17,13 +17,17 @@ public class GameSession
         Answer = answer;
         MaxAttempts = maxAttempts;
         Status = GameStatus.InProgress;
+        Dictionary = dictionary;
     }
     public string Answer { get; }
     public int MaxAttempts { get; }
     public int AttemptsUsed { get; private set; }
+    public string? RevealedAnswer { get; private set; }
+    public IReadOnlyList<string> Dictionary { get; }
     private readonly List<string> _attemptsHistory = [];
     public IReadOnlyList<string> AttemptsHistory => _attemptsHistory;
     public GameStatus Status { get; private set; }
+
 
     public void ReceiveAttempt(string word)
     {
@@ -38,6 +42,7 @@ public class GameSession
             else if (word != Answer && AttemptsUsed >= MaxAttempts)
             {
                 Status = GameStatus.Lose;
+                RevealedAnswer = Answer;
             }
         }
         else
