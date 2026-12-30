@@ -35,12 +35,12 @@ public static class WordleGame
 
         if (!guess.All(char.IsLetter) || guess.Length != 5)
         {
-            throw new ArgumentException("Guess must contain exactly 5 letters");
+            throw new ArgumentException("Попытка должна состоять из 5 букв");
         }
 
         if (!session.Dictionary.Contains(guess, StringComparer.OrdinalIgnoreCase))
         {
-            throw new ArgumentException("Guess must be in dictionary");
+            throw new ArgumentException("Попытка должна находиться в словаре");
         }
 
         session.ReceiveAttempt(guess);
